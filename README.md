@@ -64,11 +64,11 @@ I used Code0 (CodeZero) in VS Code. I also used another AI assistant for step-by
 - Outcome: I did not approve it and added an in-app reminder
 
 ### 2. Reviewing registration validation
-- Help: (what Code0 said about auth.js)
+- Help: Code0 pointed out missing email format checks, password complexity rules and a name length limit
 - What I checked: registered with the email "abc" using curl and got 201
-- Outcome: added a server-side email format check; the same request now returns 400
+- Outcome: added a server-side email format check for registration, and the same request now returns 400. Password rules and name limits are not yet added
 
 ### 3. Understanding route protection
-- Help: (what Code0 explained about the middleware)
-- What I checked: sent an invalid token and got 401 Unauthorized
-- Outcome: confirmed that an invalid token is rejected
+- Help: Code0 explained that the middleware verifies the JWT, rejects invalid requests with 401, and supplies the user ID that keeps each user's data separate
+- What I checked: sent an invalid token with curl and got 401 Unauthorized
+- Outcome: confirmed that an invalid token is rejected, and noted that logout cannot revoke a token before it expires
