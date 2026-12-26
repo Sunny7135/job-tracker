@@ -38,7 +38,12 @@ React -> Express REST API -> Mongoose -> MongoDB Atlas
 3. Open http://localhost:5173
 
 ## Screenshots
-![Job list](screenshots/list.png)
+
+![Screenshot 1](screenshots/shot1.png)
+
+![Screenshot 2](screenshots/shot2.png)
+
+![Screenshot 3](screenshots/shot3.png)
 
 ## Testing (manual)
 - Registration through the API returned 201
