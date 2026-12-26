@@ -5,11 +5,13 @@ import { api } from './api';
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem('token'));
   const [error, setError] = useState('');
+    const [isNew, setIsNew] = useState(false);
 
   async function login(e) {
     e.preventDefault();
     try {
-      const data = await api('/auth/login', 'POST', Object.fromEntries(new FormData(e.target)));
+          const path = isNew ? '/auth/register' : '/auth/login';
+      const data = await api(path, 'POST', Object.fromEntries(new FormData(e.target)));
       localStorage.setItem('token', data.token);
       setToken(data.token);
       setError('');
@@ -28,9 +30,13 @@ export default function App() {
   return (
     <form onSubmit={login}>
       <h1>Job Tracker</h1>
+            {isNew && <input name="name" placeholder="Name" required />}
       <input name="email" type="email" placeholder="Email" required />
       <input name="password" type="password" placeholder="Password" required />
-      <button>Log in</button>
+            <button>{isNew ? 'Create account' : 'Log in'}</button>
+      <button type="button" onClick={() => { setIsNew(!isNew); setError(''); }}>
+        {isNew ? 'I have an account' : 'New here? Register'}
+      </button>
       <p>{error}</p>
     </form>
   );
