@@ -11,6 +11,8 @@ router.post('/register', async (req, res) => {
   const { name, email, password } = req.body ?? {};
   if (!name || !email || typeof password !== 'string' || password.length < 6)
     return res.status(400).json({ message: 'Name, email and a 6+ character password are required' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email)))
+    return res.status(400).json({ message: 'Enter a valid email' });
   if (await User.findOne({ email: String(email).toLowerCase() }))
     return res.status(409).json({ message: 'Email already registered' });
 
