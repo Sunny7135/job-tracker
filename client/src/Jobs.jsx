@@ -40,11 +40,16 @@ export default function Jobs() {
   const shown = jobs.filter((j) =>
     (!filter || j.status === filter) &&
     `${j.company} ${j.role}`.toLowerCase().includes(search.toLowerCase()));
-  const today = new Date().toISOString().slice(0, 10);
-
+    const today = new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD
+  const tomorrow = new Date(Date.now() + 86400000).toLocaleDateString('en-CA');
+  const reminders = jobs.filter((j) =>
+    j.followUpDate && j.followUpDate.slice(0, 10) <= tomorrow && j.status !== 'Rejected');
   return (
     <div>
       <h1>My applications</h1>
+            {reminders.length > 0 && (
+        <p>Follow up due by tomorrow: {reminders.map((j) => j.company).join(', ')}</p>
+      )}
       <form key={editing?._id ?? 'new'} onSubmit={save}>
         <input name="company" placeholder="Company" defaultValue={editing?.company} required />
         <input name="role" placeholder="Role" defaultValue={editing?.role} required />
